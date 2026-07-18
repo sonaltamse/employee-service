@@ -21,7 +21,11 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<Employee>> getEmployees(@PageableDefault(size = 10, sort = "id") Pageable pageable) {
+    public ResponseEntity<Page<Employee>> getEmployees(@PageableDefault(size = 10, sort = "id") Pageable pageable,
+                                                       @RequestParam(required = false) String department) {
+        if(department != null && !department.isBlank()) {
+            return ResponseEntity.ok(employeeService.getEmployeesByDepartment(department, pageable));
+        }
         return ResponseEntity.ok(employeeService.getAllEmployees(pageable));
     }
 }

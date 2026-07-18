@@ -20,4 +20,8 @@ public class EmployeeService {
     public Page<Employee> getAllEmployees(Pageable pageable) {
         return employeeRepository.findAll(pageable);
     }
+
+    public Page<Employee> getEmployeesByDepartment(String department, Pageable pageable) {
+        return employeeRepository.findByDepartment(department, pageable);
+    }
 }
